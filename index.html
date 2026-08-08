@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🔖</div>
+                <div>
+                    <h1>Bookmark<span>Manager</span></h1>
+                    <p>Organize links with ease</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-item active" data-view="dashboard" aria-label="Dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="all" aria-label="All Bookmarks">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>All Bookmarks</span>
+                </button>
+                <button class="nav-item" data-view="favorites" aria-label="Favorites">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Favorites</span>
+                </button>
+                <button class="nav-item" data-view="recent" aria-label="Recent">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Recent</span>
+                </button>
+                <button class="nav-item" data-view="categories" aria-label="Categories">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Categories</span>
+                </button>
+                <button class="nav-item" data-view="settings" aria-label="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="profile-card">
+                    <div class="avatar-circle" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <p class="profile-name">Jess Parker</p>
+                        <p class="profile-role">Personal</p>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Dark mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="search-wrapper">
+                    <label for="searchInput" class="visually-hidden">Search bookmarks</label>
+                    <input id="searchInput" type="search" placeholder="Search bookmarks..." aria-label="Search bookmarks" />
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="topbar-actions">
+                    <button id="addBookmarkBtn" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Bookmark
+                    </button>
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                    <button class="avatar-btn" aria-label="User profile">
+                        <div class="avatar-circle" aria-hidden="true"><i class="fa-solid fa-user"></i></div>
+                    </button>
+                </div>
+            </header>
+
+            <section class="dashboard" id="dashboardView">
+                <div class="dashboard-header">
+                    <div>
+                        <p class="eyebrow">Dashboard</p>
+                        <h2>Manage your bookmarks</h2>
+                        <p>Track your favorite websites and organize them in one place.</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Total Bookmarks</p>
+                        <h3 id="statTotal">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Favorites</p>
+                        <h3 id="statFavorites">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Categories</p>
+                        <h3 id="statCategories">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Recently Added</p>
+                        <h3 id="statRecent">0</h3>
+                    </article>
+                </div>
+
+                <section class="section-block">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">My Bookmarks</p>
+                            <h3>Recent additions</h3>
+                        </div>
+                        <div class="filters-row">
+                            <div class="select-group">
+                                <label for="sortSelect">Sort by</label>
+                                <select id="sortSelect">
+                                    <option value="newest">Newest</option>
+                                    <option value="oldest">Oldest</option>
+                                    <option value="az">Name A-Z</option>
+                                    <option value="za">Name Z-A</option>
+                                    <option value="favorites">Favorites</option>
+                                </select>
+                            </div>
+                            <div class="select-group">
+                                <label for="categoryFilter">Category</label>
+                                <select id="categoryFilter">
+                                    <option value="all">All categories</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bookmarkGrid" class="bookmark-grid"></div>
+                </section>
+            </section>
+
+            <section class="section-block hidden" id="favoritesView">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Favorites</p>
+                        <h3>Your favorite bookmarks</h3>
+                    </div>
+                </div>
+                <div id="favoriteGrid" class="bookmark-grid"></div>
+            </section>
+
+            <section class="section-block hidden" id="recentView">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Recent</p>
+                        <h3>Recently added</h3>
+                    </div>
+                </div>
+                <div id="recentGrid" class="bookmark-grid"></div>
+            </section>
+
+            <section class="section-block hidden" id="categoriesView">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Categories</p>
+                        <h3>Browse by category</h3>
+                    </div>
+                </div>
+                <div id="categoryList" class="category-list"></div>
+                <div id="categoryBookmarkGrid" class="bookmark-grid"></div>
+            </section>
+
+            <section class="section-block hidden" id="settingsView">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Settings</p>
+                        <h3>Personalize your experience</h3>
+                    </div>
+                </div>
+                <div class="settings-grid">
+                    <article class="setting-card">
+                        <h4>Theme preference</h4>
+                        <p>Toggle between light and dark mode. Your choice is saved locally.</p>
+                        <button class="primary-btn" id="settingsThemeToggle">Switch theme</button>
+                    </article>
+                    <article class="setting-card">
+                        <h4>Manage data</h4>
+                        <p>Clear all stored bookmarks if you want to start over.</p>
+                        <button class="secondary-btn" id="clearStorageBtn">Clear bookmarks</button>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/bookmarks.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

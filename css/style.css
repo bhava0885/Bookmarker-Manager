@@ -1,0 +1,753 @@
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    color: #1f2937;
+    background-color: #f8fafc;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-soft: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+html, body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Layout */
+.app-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    min-height: calc(100vh - 3rem);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 16px;
+    font-size: 1.5rem;
+}
+
+.brand h1 {
+    font-size: 1.4rem;
+}
+
+.brand h1 span {
+    color: var(--primary);
+}
+
+.brand p {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    text-align: left;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.nav-item i {
+    width: 1.25rem;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+    background: var(--surface-soft);
+}
+
+.profile-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-weight: 600;
+}
+
+.profile-role {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: none;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 1rem;
+    border-radius: 16px;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.mobile-menu {
+    display: none;
+    border: none;
+    background: var(--surface);
+    padding: 0.9rem;
+    border-radius: 16px;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 1rem 1.2rem 1rem 3rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.95rem 1.4rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.secondary-btn {
+    background: var(--surface-soft);
+    color: var(--text);
+}
+
+.icon-btn,
+.avatar-btn {
+    border: none;
+    background: var(--surface);
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+}
+
+.avatar-btn img {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.dashboard-header h2 {
+    font-size: clamp(1.8rem, 2vw, 2.4rem);
+    margin-top: 0.25rem;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.stat-card p {
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+}
+
+.section-block {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filters-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.select-group {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.select-group label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.select-group select {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.bookmark-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.bookmark-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.bookmark-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.bookmark-details {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.bookmark-details h4 {
+    font-size: 1.1rem;
+}
+
+.bookmark-details a {
+    color: var(--primary);
+    word-break: break-all;
+    text-decoration: none;
+}
+
+.bookmark-details p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.bookmark-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag-badge {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.card-actions button {
+    border: none;
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    flex: 1;
+    min-width: 110px;
+    transition: background 0.2s ease;
+}
+
+.card-actions button.open-btn {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.card-actions button.edit-btn {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.card-actions button.delete-btn {
+    background: #fef2f2;
+    color: var(--danger);
+}
+
+.card-actions button.favorite-btn {
+    background: transparent;
+    color: var(--danger);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.empty-state p {
+    max-width: 36rem;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.toast-container {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+    z-index: 50;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(15, 23, 42, 0.95);
+    color: white;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    min-width: 260px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+}
+
+.toast strong {
+    font-weight: 600;
+}
+
+.page-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-card,
+.setting-card,
+.page-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.form-field {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 1rem;
+    color: var(--text);
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 1140px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+        min-height: auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bookmark-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-wrapper input {
+        width: 100%;
+    }
+
+    .filters-row {
+        flex-direction: column;
+    }
+
+    .bookmark-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-menu {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        font-size: 15px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar.visible {
+        display: block;
+        position: fixed;
+        inset: 0 0 0 0;
+        z-index: 20;
+        overflow-y: auto;
+    }
+
+    .app-shell {
+        padding: 1rem;
+    }
+
+    .topbar-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+}
+
+.avatar-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+/* Dark Mode */
+body.dark {
+    color-scheme: dark;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --surface: #111827;
+    --surface-soft: #1f2937;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --primary: #818cf8;
+    --primary-soft: #1e293b;
+    --success: #22c55e;
+    --danger: #f87171;
+    --shadow: 0 24px 50px rgba(15, 23, 42, 0.5);
+}
+
+body.dark .primary-btn {
+    background: var(--primary);
+}
+
+body.dark .secondary-btn,
+body.dark .card-actions button.edit-btn,
+body.dark .card-actions button.open-btn {
+    background: var(--surface-soft);
+}
+
+body.dark .search-wrapper input,
+body.dark .form-field input,
+body.dark .form-field select,
+body.dark .form-field textarea {
+    background: var(--surface-soft);
+    border-color: #334155;
+    color: var(--text);
+}
+
+body.dark .nav-item:hover,
+body.dark .nav-item.active {
+    background: #1e293b;
+    color: var(--primary);
+}
+
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 100;
+}
+
+.confirm-dialog {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 2rem;
+    width: min(560px, 100%);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.confirm-dialog h3 {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.confirm-dialog p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.sidebar.visible {
+    display: block;
+}
+
+.large {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+}

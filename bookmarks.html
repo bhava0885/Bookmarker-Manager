@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Bookmarks - Bookmark Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <h1>All Bookmarks</h1>
+                <p>View and manage your saved bookmarks.</p>
+            </div>
+            <a href="index.html" class="secondary-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        </header>
+        <main class="page-content">
+            <div class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Search & Filter</p>
+                        <h3>Find bookmarks quickly</h3>
+                    </div>
+                </div>
+                <div class="filters-row">
+                    <label for="searchAll">Search</label>
+                    <input id="searchAll" type="search" placeholder="Search bookmarks..." />
+                    <label for="sortAll">Sort by</label>
+                    <select id="sortAll">
+                        <option value="newest">Newest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="az">Name A-Z</option>
+                        <option value="za">Name Z-A</option>
+                        <option value="favorites">Favorites</option>
+                    </select>
+                    <label for="categoryAll">Category</label>
+                    <select id="categoryAll">
+                        <option value="all">All categories</option>
+                    </select>
+                </div>
+            </div>
+            <section id="allBookmarksGrid" class="bookmark-grid"></section>
+        </main>
+    </div>
+    <div class="toast-container" id="toastContainerAll"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/bookmarks.js"></script>
+</body>
+</html>

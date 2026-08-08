@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Bookmark - Bookmark Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <h1 id="pageTitle">Add Bookmark</h1>
+                <p>Save a new website or update an existing bookmark.</p>
+            </div>
+            <a href="index.html" class="secondary-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        </header>
+        <main class="page-content">
+            <form id="bookmarkForm" class="form-card" novalidate>
+                <div class="form-field">
+                    <label for="websiteName">Website Name</label>
+                    <input id="websiteName" name="title" type="text" placeholder="GitHub" required />
+                </div>
+                <div class="form-field">
+                    <label for="websiteUrl">Website URL</label>
+                    <input id="websiteUrl" name="url" type="url" placeholder="https://github.com" required />
+                </div>
+                <div class="form-field">
+                    <label for="websiteDescription">Description</label>
+                    <textarea id="websiteDescription" name="description" rows="4" placeholder="A platform for software development and version control."></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="websiteCategory">Category</label>
+                    <select id="websiteCategory" name="category" required>
+                        <option value="Development">Development</option>
+                        <option value="Education">Education</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="News">News</option>
+                        <option value="Productivity">Productivity</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="websiteTags">Tags</label>
+                    <input id="websiteTags" name="tags" type="text" placeholder="coding, github, tools" />
+                    <p class="hint">Separate tags with commas.</p>
+                </div>
+                <div class="form-checkbox">
+                    <input id="websiteFavorite" name="favorite" type="checkbox" />
+                    <label for="websiteFavorite">Add to Favorites</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Bookmark</button>
+                    <a href="index.html" class="secondary-btn">Cancel</a>
+                </div>
+            </form>
+        </main>
+    </div>
+    <div class="toast-container" id="toastContainerAdd"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/bookmarks.js"></script>
+</body>
+</html>
